@@ -1,0 +1,142 @@
+---
+import Carrousel from "./carrousel.astro"
+---
+
+<section class="relative w-full h-screen overflow-hidden">
+    <video
+      class="absolute top-0 left-0 w-full h-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      id="video-inicio"
+    >
+      <source src="/videos/inicio.mp4" type="video/mp4" />
+      Tu navegador no soporta videos HTML5.
+    </video>
+  
+    <!-- Capa semitransparente y contenido centrado -->
+    <div class="relative z-10 flex flex-col items-start justify-center h-full text-center text-white bg-black/40 " style="text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.8)">
+      <div class="flex flex-col items-start mx-10 md:ml-24">
+        <h1 class=" text-4xl md:text-7xl text-start font-bold mb-3 tracking-[0.1em] opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>INNOVACIÓN EN MOVIMIENTO</h1>
+        <div class="w-24 h-1 bg-blue-600 mb-4 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate></div>
+        <h2 class="text-xl md:text-2xl text-start mb-6 font-light opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>Descubre la nueva generación de vehículos SKYWELL.</h2>
+        <a
+          href="/Cars">
+          <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+              Ver Catalogo
+          </button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+<section class="w-full bg-white text-gray-900 py-16 md:py-24 overflow-x-clip ">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+        
+        <div class="w-full md:w-1/2 md:pr-12">
+            <div class="flex flex-col items-start max-w-lg">
+                
+                <div class="w-20 h-1 bg-blue-600 mb-4 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate></div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+                    Tecnología que Mueve el Planeta
+                </h2>
+                <p class="text-lg text-gray-600 mb-6 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+                    Echa un vistazo a nuestras últimas innovaciones y descubre la ingeniería del futuro.
+                </p>
+                <a href="/Novedades">
+                  <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+                      Ver Todas las Novedades
+                  </button>
+                </a>
+            </div>
+        </div>
+        
+        <div class="w-full md:w-1/2 mt-12 md:mt-0">
+            <video src="/videos/videosecundario.mp4" class="w-full h-full object-cover rounded-lg shadow-xl"
+              autoplay
+              muted
+              loop
+              playsinline>
+            </video>
+        </div>
+    </div>
+    <div class="mt-15">
+      <Carrousel/>
+    </div>
+</section>
+
+<section
+  class="relative w-full h-screen flex items-center text-white bg-cover bg-center "
+  style="background-image: url('/et5-list3.webp');"
+>
+  <div class="absolute inset-0 bg-black/70 z-0"></div> <div class="relative z-10 p-8 md:p-16 lg:p-24 mx-auto md:ml-20 lg:ml-40 text-left" > 
+    
+    <h2 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 tracking-tight opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate style="text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.8)">
+      Nuestra Historia: <br class="hidden sm:inline"/> Una Década de Energía Eléctrica
+    </h2>
+    
+    <p class="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+      Con más de <strong class="font-bold">12 años de experiencia</strong> liderando la electrificación en vehículos comerciales (buses y utilitarios), dimos el salto para crear la nueva generación de autos que mueven al mundo.
+    </p>
+    
+    <a href="/AcercaDe">
+      <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-md px-5 py-2.5 text-center me-2 mb-2 opacity-0 translate-y-6 transition-all duration-700 ease-out" data-animate>
+          Conoce el Legado de Skywell
+      </button>
+    </a>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:after-swap', () => {
+    // Afirmación de Tipo: Necesaria para que TypeScript reconozca los métodos del video
+    const videoElement = document.getElementById('video-inicio') as HTMLVideoElement | null; 
+
+    if (videoElement) {
+      // 1. Detener y Reiniciar el Video
+      // Esto devuelve el cabezal de reproducción al segundo 0, sin recargar el archivo.
+      videoElement.pause();
+      videoElement.currentTime = 0; 
+      
+      // *** ELIMINAMOS videoElement.load() PARA EVITAR LA DESCARGA COMPLETA ***
+      
+      // 2. Iniciar la Reproducción
+      // Usamos setTimeout para dar tiempo a que el DOM se asiente tras el 'swap'
+      setTimeout(() => {
+        videoElement.play().catch((error: any) => { 
+          // Este catch maneja errores si el navegador móvil bloquea la reproducción por alguna razón.
+          console.warn("Fallo al intentar reproducir el video de inicio automáticamente:", error);
+        });
+      }, 50); 
+    }
+  });
+</script>
+
+<script is:inline>
+  const initAnimations = () => {
+    const items = document.querySelectorAll("[data-animate]")
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("opacity-0", "translate-y-6")
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.7 }
+    )
+
+    items.forEach(el => observer.observe(el))
+  }
+
+  // Primera carga
+  initAnimations()
+
+  // Cada vez que Astro cambia de vista (View Transitions)
+  document.addEventListener("astro:page-load", initAnimations)
+</script>

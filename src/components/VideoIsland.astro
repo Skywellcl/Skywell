@@ -1,0 +1,23 @@
+---
+const { id, poster, src } = Astro.props;
+---
+
+<video
+  poster={poster}
+  preload="metadata"
+  controls
+  style="width:100%;height:auto;"
+>
+  <source src={src} type="video/mp4" />
+</video>
+
+<script>
+  window.requestIdleCallback(() => {
+    const video = document.getElementById("{id}") as HTMLVideoElement | null;
+
+    if (video && !video.src) {
+      video.src = "{src}";
+      video.load();
+    }
+  });
+</script>

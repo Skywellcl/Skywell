@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NavBar from '../../components/NavBar.astro';
+import { getCollection } from 'astro:content';
+import CarCard from '../../components/carCard.astro';
+import Footer from '../../components/Footer.astro';
+const cars = await getCollection("cars");
+---
+
+<Layout title="Modelos Skywell">
+    <NavBar/>
+    
+    <div class="mt-20 mx-4 lg:mx-20">
+        
+        <div class="flex flex-col">
+            <h3 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight text-center md:text-left">
+                Encuentra el modelo 
+                <span class="bg-gradient-to-r from-sky-500 to-indigo-800 bg-clip-text text-transparent">
+                SkyWell
+                </span> 
+                ideal para tu camino
+            </h3>
+
+            <p class="text-lg md:text-xl text-gray-600 mt-4 mx-auto leading-relaxed font-light text-center md:text-left">
+                Explora nuestra línea de vehículos eléctricos diseñados con tecnología de última 
+                generación. Elige el modelo que mejor se adapta a tus necesidades.
+            </p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row mt-8 gap-8">
+            
+            <aside class="w-full lg:w-1/4">
+                
+                <div class="lg:sticky lg:top-24 h-fit bg-white p-4 rounded-lg shadow-sm lg:shadow-none border lg:border-none border-gray-100">
+                    <h3 class="text-xl font-semibold mb-4 text-center lg:text-left">Categorías</h3>
+                    
+                    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                        <button data-filter="Suv" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/suv.png" alt="Suv" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Suv</p>
+                            </div>
+                        </button>
+                        
+                        <button data-filter="Sedan" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/cocheSedan.png" alt="Sedan" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Sedan</p>
+                            </div>
+                        </button>
+
+                        <button data-filter="Hatchback" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/hatchback.png" alt="Hatchback" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Hatchback</p>
+                            </div>
+                        </button>
+
+                        <button data-filter="Autobus" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/autobus.png" alt="Autobus" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Autobus</p>
+                            </div>
+                        </button>
+
+                        <button data-filter="Mini" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/suv.png" alt="Mini" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Mini</p>
+                            </div>
+                        </button>
+
+                        <button data-filter="Van" class="btn-cat group border border-gray-300 rounded-lg p-2 hover:bg-gray-100 transition-colors bg-white">
+                            <div class="flex flex-col items-center">
+                                <img src="/icons/vanCarga.png" alt="Van" class="w-8 h-8 lg:w-12 lg:h-12 object-contain mb-1">
+                                <p class="text-xs lg:text-sm font-medium">Van</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <div id="catalogo" class="w-full lg:w-3/4 bg-gray-50 rounded-xl p-4 md:p-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {
+                cars.map(({ data, slug }) => {
+                    const { title, description, mainImage, category } = data;
+                    return (
+                        <CarCard
+                        href={`/Cars/${slug}`}
+                        title={title}
+                        description={description}
+                        mainImage={mainImage}
+                        category={category}
+                        />
+                    );
+                })
+                }
+            </div>
+        </div>
+    </div>
+    <Footer/>
+
+   <script type="module" is:inline>
+        // La función SÓLO CONTIENE la lógica de filtrado
+        function initCatalogFilters() {
+            const buttons = document.querySelectorAll('.btn-cat');
+            const cars = document.querySelectorAll('.auto');
+            let activeFilter = null;
+
+            if (!buttons.length || !cars.length) return;
+
+            // Nota: Aquí se añaden listeners duplicados, pero es la estructura que tienes.
+            // Para evitar duplicados, necesitas eliminar los listeners anteriores, pero eso es más complejo.
+            // Vamos a confiar en que la reinicialización de Astro reactive el DOM.
+            
+            // --- CÓDIGO DE FILTRADO ---
+            buttons.forEach((btn) => {
+                // Para evitar duplicados en la navegación de cliente, primero se recomienda
+                // usar removeEventListener, pero es complejo con funciones anónimas.
+                // Usaremos un truco de DOM o nos basaremos en los hooks de Astro.
+                
+                // Opción 1 (La más simple y la que debería funcionar con View Transitions):
+                // Asegurar que el listener se ejecute al cargar la página tras la transición.
+                btn.onclick = function() {
+                    const filter = (this.dataset.filter ?? '').toLowerCase(); // Usar 'this' en lugar de 'btn'
+                    
+                    if (activeFilter === filter) {
+                        activeFilter = null;
+                        buttons.forEach(b => b.classList.remove('ring-2', 'ring-gray-500', 'bg-gray-300'));
+                        cars.forEach(car => car.classList.remove('hidden'));
+                        return;
+                    }
+
+                    activeFilter = filter;
+                    buttons.forEach(b => b.classList.remove('ring-2', 'ring-gray-500', 'bg-gray-300'));
+                    this.classList.add('ring-2', 'ring-gray-500', 'bg-gray-300');
+
+                    cars.forEach(car => {
+                        const category = (car.dataset.category ?? '').toLowerCase();
+                        if (category === filter) car.classList.remove('hidden');
+                        else car.classList.add('hidden');
+                    });
+                };
+            });
+            // --- FIN DEL CÓDIGO DE FILTRADO ---
+        }
+
+        // Ejecutar la función cuando Astro cargue la página, incluyendo navegaciones de cliente.
+        // Usaremos 'astro:page-load' que se dispara en la primera carga Y tras la navegación del router.
+        document.addEventListener("astro:page-load", initCatalogFilters);
+
+        // Ya no necesitas 'astro:after-swap' si usas 'astro:page-load'
+        // document.addEventListener("astro:after-swap", initCatalogFilters);
+
+    </script>
+</Layout>

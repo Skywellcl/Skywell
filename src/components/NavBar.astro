@@ -1,0 +1,153 @@
+---
+// Importa tus imágenes y otros recursos
+
+const { pathname } = Astro.url;
+
+const navLinks = [
+  { href: "/", text: "Inicio" },
+  { href: "/Novedades", text: "Novedades" },
+  { href: "/Cars", text: "Catálogo" },
+  { href: "/AcercaDe", text: "Acerca de Skywell" },
+  { href: "/Contacto", text: "Contacto" },
+];
+---
+
+<nav id="navBar" class="fixed top-0 left-0 right-0 z-50 w-full bg-gray-800 text-white px-6 py-2.5 border-b border-gray-700/50">
+  <div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+    
+    <div class="flex-shrink-0 flex items-center justify-start">
+      <a href="/">
+        <img class="w-32 md:w-40" src="/logoHorizontal.png" alt="Logo skywell"/>
+      </a>
+    </div>
+
+    <div class="hidden lg:flex items-center justify-center flex-1 px-8">
+      <ul class="flex space-x-6 xl:space-x-8">
+        {navLinks.map(link => (
+          <li>
+            <a 
+              href={link.href}
+              class:list={[
+                "relative inline-block cursor-pointer text-lg xl:text-xl group transition-transform duration-300 ease-out hover:scale-110 py-2",
+                { 'is-active': pathname === link.href }
+              ]}
+            >
+              {link.text}
+              <span class="absolute left-0 bottom-1 h-[2px] w-full bg-[#00F0FF] transition-transform duration-300 ease-out scale-x-0 origin-right group-hover:scale-x-100 group-hover:origin-left group-[.is-active]:scale-x-100 group-[.is-active]:origin-left"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="hidden lg:flex items-center justify-end gap-5">
+      <a href="https://www.instagram.com/skywellmx/?hl=es" target="_blank" class="transition-transform duration-300 ease-out hover:scale-110 py-2">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white hover:text-[#00F0FF] cursor-pointer">
+            <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.5A4 4 0 0 0 3.5 7.5v9A4 4 0 0 0 7.5 20.5h9a4 4 0 0 0 4-4v-9a4 4 0 0 0-4-4h-9Z"/>
+            <path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <circle cx="17.5" cy="6.5" r="1.25"/>
+          </svg>
+      </a>
+      <a href="https://www.facebook.com/skywellmx?locale=es_LA" target="_blank" class="transition-transform duration-300 ease-out hover:scale-125 py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white hover:text-[#00F0FF] cursor-pointer">
+            <path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.4V9.83c0-2.37 1.42-3.68 3.59-3.68 1.04 0 2.13.18 2.13.18v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.89h-2.22v6.99c4.78-.75 8.44-4.89 8.44-9.88z"/>
+          </svg>
+      </a> 
+    </div>
+
+    <button id="menuButton" class="lg:hidden text-white focus:outline-none z-50">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div id="mobileMenuOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300 opacity-0"></div>
+
+<aside id="sidebar" class="fixed top-0 right-0 z-50 w-64 h-full bg-gray-900 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out">
+  <div class="flex flex-col h-full p-6">
+    
+    <div class="flex justify-end mb-8">
+      <button id="closeMenuButton" class="text-white hover:text-[#00F0FF] transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="flex flex-col space-y-6">
+      {navLinks.map(link => (
+        <li>
+          <a 
+            href={link.href}
+            class:list={[
+              "block text-xl font-medium transition-colors hover:text-[#00F0FF]",
+              { 'text-[#00F0FF]': pathname === link.href, 'text-white': pathname !== link.href }
+            ]}
+          >
+            {link.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-auto pt-6 border-t border-gray-700 flex justify-center gap-6">
+       <a href="https://www.instagram.com/skywellmx/?hl=es" target="_blank" class="text-white hover:text-[#00F0FF]">
+         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.5A4 4 0 0 0 3.5 7.5v9A4 4 0 0 0 7.5 20.5h9a4 4 0 0 0 4-4v-9a4 4 0 0 0-4-4h-9Z"/><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><circle cx="17.5" cy="6.5" r="1.25"/></svg>
+       </a>
+       <a href="https://www.facebook.com/skywellmx?locale=es_LA" target="_blank" class="text-white hover:text-[#00F0FF]">
+         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.4V9.83c0-2.37 1.42-3.68 3.59-3.68 1.04 0 2.13.18 2.13.18v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.89h-2.22v6.99c4.78-.75 8.44-4.89 8.44-9.88z"/></svg>
+       </a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Esta función envuelve todo para que se ejecute en cada navegación
+  document.addEventListener('astro:page-load', () => {
+    
+    const menuButton = document.getElementById('menuButton');
+    const closeMenuButton = document.getElementById('closeMenuButton');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobileMenuOverlay');
+
+    // Verificamos que los elementos existan (por seguridad)
+    if (menuButton && closeMenuButton && sidebar && overlay) {
+      
+      const toggleMenu = () => {
+        // Alternar clases
+        sidebar.classList.toggle('translate-x-full');
+        
+        // Lógica del overlay
+        if (overlay.classList.contains('hidden')) {
+          overlay.classList.remove('hidden');
+          // Pequeño timeout para permitir que el navegador renderice antes de la opacidad
+          setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+        } else {
+          overlay.classList.add('opacity-0');
+          setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+      };
+
+      // Limpiamos eventos anteriores para evitar duplicados (buena práctica)
+      menuButton.onclick = null;
+      closeMenuButton.onclick = null;
+      overlay.onclick = null;
+
+      // Asignamos los eventos
+      menuButton.addEventListener('click', toggleMenu);
+      closeMenuButton.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', toggleMenu);
+      
+      // Opcional: Cerrar el menú al hacer clic en un enlace del sidebar
+      const sidebarLinks = sidebar.querySelectorAll('a');
+      sidebarLinks.forEach(link => {
+        link.addEventListener('click', () => {
+           // Cerramos el menú inmediatamente al navegar
+           toggleMenu();
+        });
+      });
+    }
+  });
+</script>

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* ESTADOS DEL CARRUSEL COVERFLOW */
+.card-state-center {
+  /* La tarjeta grande y al frente */
+  @apply scale-125 z-20;
+}
+.card-state-side-left {
+  /* Tarjeta pequeña, opaca y movida a la izquierda */
+  @apply scale-75 opacity-70 z-10 transform -translate-x-3/4;
+}
+.card-state-side-right {
+  /* Tarjeta pequeña, opaca y movida a la derecha */
+  @apply scale-75 opacity-70 z-10 transform translate-x-3/4;
+}

@@ -1,0 +1,41 @@
+---
+title: "SkyMini"
+description: "Carro electrico"
+price: "200000"
+category: "Mini"
+mainImage: "/images/SkyMini/skyMini-mainImage.webp"
+imagesExterior: 
+  - "/images/SkyMini/skyMiniExt1.webp"
+  - "/images/SkyMini/skyMiniExt2.webp"
+  - "/images/SkyMini/skyMiniExt3.webp"
+  - "/images/SkyMini/skyMiniExt4.webp"
+descriptionExterior: |
+   El diseño exterior del <strong>SkyMini</strong> presenta un diseño exterior moderno y compacto, ideal para la conducción urbana. Su carrocería aerodinámica y elegante está realzada por líneas fluidas y curvas suaves que le confieren un aspecto sofisticado. Los faros LED estilizados y la parrilla frontal distintiva añaden un toque de vanguardia, mientras que los colores vibrantes y las opciones de personalización permiten a los conductores expresar su estilo individual. Con un equilibrio perfecto entre funcionalidad y estética, el <strong>SkyMini</strong>  se destaca en las calles por su apariencia dinámica y contemporánea.
+imagesInterior: 
+  - "/images/SkyMini/skyMiniInt1.webp"
+  - "/images/SkyMini/skyMiniInt2.webp"
+  - "/images/SkyMini/skyMiniInt3.webp"
+specs:
+  - title: "Autonomia"
+    description: "205 km"
+  - title: "Tipo de Bateria"
+    description: Litio 104 V"
+  - title: "Peso"
+    description: "795 kg"
+  - title: "Direccion"
+    description: "EPS electric Power Steering"
+  - title: "Llave"
+    description: "Llave Remota"
+  - title: "Pantalla"
+    description: "Pantalla dual inteligente"
+  - title: "Bolsas de Aire"
+    description: "Para pasajeros"
+  - title: "Frenos"
+    description: "ABS"
+  - title: "Luces LED"
+    description: "Mejora la visibilidad en zonas dificiles"
+  - title: "Cinturon de Seguridad"
+    description: "3 puntos de bloqueo de emergencia"
+  - title: "Aire Acondicionado"
+    description: "Calefaccion y refrigeracion"
+---

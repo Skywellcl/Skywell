@@ -1,0 +1,98 @@
+---
+// Importa tu logo (usando la ruta que usaste en el NavBar)
+
+// Define tus enlaces de navegación
+const companyLinks = [
+  { href: "/AcercaDe", text: "Acerca de Skywell" },
+  { href: "/Novedades", text: "Novedades" },
+  { href: "/Contacto", text: "Contáctanos" },
+];
+
+const resourceLinks = [
+  { href: "/Cars", text: "Catálogo y Modelos" },
+  // Aseguramos que el valor se codifique correctamente en la URL
+  { href: `/Contacto?modelo=${encodeURIComponent("Prueba de Manejo")}`, text: "Solicitar Prueba de Manejo" },
+];
+
+// Datos del pie de página
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-6">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-y-10 md:gap-x-8 lg:gap-x-12 pb-10 border-b border-gray-700">
+      
+      <div class="col-span-2 md:col-span-1 flex flex-col items-start space-y-4">
+        <a href="/" class="mb-2">
+          <img class="w-32 md:w-40" src="/logoHorizontal.png" alt="Logo Skywell - Footer" loading="lazy" />
+        </a>
+        <p class="text-sm">
+          **Skywell México**<br>
+          Movilizando el futuro.<br>
+          <a href="mailto:info@skywellmx.com" class="text-sky-400 hover:text-white transition-colors">info@skywellmx.com</a>
+        </p>
+      </div>
+
+      <div class="col-span-1">
+        <h4 class="text-base font-semibold text-white mb-4 uppercase tracking-wide">
+          La Compañía
+        </h4>
+        <ul class="space-y-3">
+          {companyLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-sm hover:text-[#00F0FF] transition-colors">
+                {link.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1 space-y-8"> 
+        
+        <div>
+            <h4 class="text-base font-semibold text-white mb-4 uppercase tracking-wide">
+                Modelos y Recursos
+            </h4>
+            <ul class="space-y-3">
+            {resourceLinks.map(link => (
+                <li>
+                <a href={link.href} class="text-sm hover:text-[#00F0FF] transition-colors">
+                    {link.text}
+                </a>
+                </li>
+            ))}
+            </ul>
+        </div>
+        
+        <div>
+            <h4 class="text-base font-semibold text-white mb-4 uppercase tracking-wide">
+                Síguenos
+            </h4>
+            <div class="flex space-x-5">
+                <a href="https://www.instagram.com/skywellmx/?hl=es" target="_blank" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-gray-400 hover:text-[#00F0FF] transition-colors">
+                        <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.5A4 4 0 0 0 3.5 7.5v9A4 4 0 0 0 7.5 20.5h9a4 4 0 0 0 4-4v-9a4 4 0 0 0-4-4h-9Z"/>
+                        <path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                        <circle cx="17.5" cy="6.5" r="1.25"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/skywellmx?locale=es_LA" target="_blank" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-gray-400 hover:text-[#00F0FF] transition-colors">
+                        <path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.4V9.83c0-2.37 1.42-3.68 3.59-3.68 1.04 0 2.13.18 2.13.18v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.89h-2.22v6.99c4.78-.75 8.44-4.89 8.44-9.88z"/>
+                    </svg>
+                </a> 
+            </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex flex-col md:flex-row justify-between items-center pt-4">
+        <p class="text-sm font-light order-2 md:order-1 mt-4 md:mt-0">
+            © {currentYear} Skywell. Todos los derechos reservados.
+        </p>
+        </div>
+
+  </div>
+</footer>

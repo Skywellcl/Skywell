@@ -1,0 +1,274 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Contacto">
+    <NavBar/>
+
+<section class="py-20 bg-gray-50 flex justify-center items-center px-4">
+    <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl p-8 lg:p-12 border border-gray-100">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-gray-800 tracking-tight">Contáctanos</h2>
+            <p class="text-gray-500 mt-2">¿Interesado en el futuro eléctrico? Escríbenos.</p>
+        </div>
+
+        <form id="contact-form" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="relative">
+                    <label for="user_name" class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
+                    <input type="text" name="user_name" id="user_name" required placeholder="Juan Pérez"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 outline-none transition-all duration-300 bg-gray-50 focus:bg-white" />
+                </div>
+
+                <div class="relative">
+                    <label for="user_phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                    <input type="tel" name="user_phone" id="user_phone" required placeholder="+52 55 1234 5678"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 outline-none transition-all duration-300 bg-gray-50 focus:bg-white" />
+                    
+                    <p id="phone-error" class="hidden text-red-500 text-xs mt-1 font-semibold flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Formato requerido: +CódigoPaís Número (ej: +52 55 1234 5678)
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative">
+                <label for="user_email" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+                <input type="email" name="user_email" id="user_email" required placeholder="juan@ejemplo.com"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 outline-none transition-all duration-300 bg-gray-50 focus:bg-white" />
+                
+                <p id="email-error" class="hidden text-red-500 text-xs mt-1 font-semibold flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Por favor, ingresa un correo válido (ej: nombre@dominio.com)
+                </p>
+            </div>
+
+            <div class="relative">
+                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
+                <div class="relative">
+                    <select name="subject" id="subject" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 outline-none transition-all duration-300 bg-gray-50 focus:bg-white appearance-none cursor-pointer">
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="Cotización BE11 2026">Cotización Be11</option>
+                        <option value="Cotización D07 Cargo">Cotización D07 Cargo</option>
+                        <option value="Cotización Dr11 Cargo">Cotización Dr11 Cargo</option>
+                        <option value="Cotización Dr11 Pasajeros">Cotización Dr11 Pasajeros</option>
+                        <option value="Cotización EV3">Cotización EV3</option>
+                        <option value="Cotización Fukang Ex 300">Cotización Fukang Ex 300</option>
+                        <option value="Cotización SkyMini">Cotización SkyMini</option>
+                        <option value="Cotización Gree Bus">Cotización GreeBus</option>
+                        <option value="Prueba de Manejo">Agendar Prueba de Manejo</option>
+                        <option value="Soporte Técnico">Soporte y Mantenimiento</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                <textarea name="message" id="message" rows="4" required placeholder="Escribe tus dudas aquí..."
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20 outline-none transition-all duration-300 bg-gray-50 focus:bg-white resize-none"></textarea>
+            </div>
+
+            <button type="submit" id="btn-submit"
+                class="w-full py-4 bg-gradient-to-r from-cyan-600 to-cyan-800 text-white font-bold rounded-xl shadow-lg hover:shadow-cyan-500/40 hover:-translate-y-1 transition-all duration-300 flex justify-center items-center gap-2">
+                <span>Enviar Mensaje</span>
+                <svg id="btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+            
+            <p id="form-status" class="text-center text-sm font-medium mt-4 hidden"></p>
+        </form>
+    </div>
+</section>
+<Footer/>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    // 1. Obtener los parámetros de la URL actual
+    const params = new URLSearchParams(window.location.search);
+    
+    // 2. Buscar si existe el parámetro 'modelo'
+    const modeloSeleccionado = params.get('modelo');
+
+    // 3. Obtener el elemento select por su ID
+    const selectElement = document.getElementById('subject') as HTMLSelectElement;
+
+    // 4. Si tenemos un modelo en la URL y el select existe en la página...
+    if (modeloSeleccionado && selectElement) {
+      // Intentamos encontrar una opción que coincida
+      // Decodificamos la URL por si tiene espacios (ej: Skywell%20ET5 -> Skywell ET5)
+      const modeloDecodificado = decodeURIComponent(modeloSeleccionado);
+      
+      // Verificamos si esa opción existe dentro del select para evitar errores
+      const opcionExiste = [...selectElement.options].some(opcion => opcion.value === modeloDecodificado);
+
+      if (opcionExiste) {
+        selectElement.value = modeloDecodificado;
+      }
+    }
+  });
+</script>
+
+<script>
+  // 1. LE ENSEÑAMOS A TYPESCRIPT QUE EMAILJS EXISTE
+  declare global {
+    interface Window {
+      emailjs: any;
+    }
+  }
+
+  const EMAILJS_CDN = "https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js";
+  const USER_ID = "7Q3yTt2o6-i_r_Czb";
+  const SERVICE_ID = "service_u5yijcu";
+  const TEMPLATE_ID = "template_a4bzl2n";
+
+  async function ensureEmailJs() {
+    if (window.emailjs) return window.emailjs;
+    
+    const existingScript = document.querySelector(`script[src="${EMAILJS_CDN}"]`);
+    if (existingScript) {
+      while (!window.emailjs) {
+        await new Promise(r => setTimeout(r, 100));
+      }
+      return window.emailjs;
+    }
+
+    await new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = EMAILJS_CDN;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Fallo al cargar EmailJS CDN'));
+      document.head.appendChild(s);
+    });
+
+    if (!window.emailjs) throw new Error('emailjs no quedó definido');
+    return window.emailjs;
+  }
+
+  let emailjsInitialized = false;
+  async function initEmailJs() {
+    await ensureEmailJs();
+    if (!emailjsInitialized) {
+      window.emailjs.init(USER_ID);
+      emailjsInitialized = true;
+    }
+  }
+
+  // 2. DEFINIMOS EL TIPO DE EVENTO CORRECTAMENTE
+  async function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
+
+    const form = event.target as HTMLFormElement;
+    
+    // 3. CASTING (AS HTML...) Y NULL CHECKS
+    // Le decimos a TS exactamente qué tipo de elemento es cada uno
+    const btn = form.querySelector('#btn-submit') as HTMLButtonElement | null;
+    const statusMsg = document.getElementById('form-status');
+    const emailInput = document.getElementById('user_email') as HTMLInputElement | null;
+    const phoneInput = document.getElementById('user_phone') as HTMLInputElement | null;
+    const emailErrorMsg = document.getElementById('email-error');
+    const phoneErrorMsg = document.getElementById('phone-error');
+
+    // SEGURIDAD: Si falta algún elemento esencial, detenemos la ejecución
+    // Esto elimina los errores de "possibly null"
+    if (!btn || !statusMsg || !emailInput || !phoneInput) {
+      console.error("Faltan elementos del formulario en el DOM");
+      return;
+    }
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const phoneRegex = /^\+(?:[\s-]*\d){7,15}$/;
+
+    statusMsg.classList.add('hidden');
+    emailErrorMsg?.classList.add('hidden');
+    phoneErrorMsg?.classList.add('hidden');
+    emailInput.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+    phoneInput.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+
+    let hasError = false;
+
+    // Ahora TS sabe que emailInput es un InputElement y tiene .value
+    if (!emailRegex.test(emailInput.value)) {
+      emailErrorMsg?.classList.remove('hidden');
+      emailInput.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+      hasError = true;
+    }
+    if (!phoneRegex.test(phoneInput.value)) {
+      phoneErrorMsg?.classList.remove('hidden');
+      phoneInput.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    const originalBtnText = btn.innerHTML;
+    btn.innerHTML = 'Enviando...';
+    btn.disabled = true;
+    btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+    try {
+      await window.emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
+      
+      btn.innerHTML = '¡Enviado con éxito!';
+      btn.classList.remove('from-cyan-600', 'to-cyan-800');
+      btn.classList.add('bg-green-600');
+      
+      statusMsg.textContent = "Gracias por contactarnos. Te responderemos pronto.";
+      statusMsg.className = "text-center text-sm font-medium mt-4 text-green-600 animate-pulse block";
+      
+      form.reset();
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      btn.innerHTML = 'Error al enviar';
+      statusMsg.textContent = "Hubo un error al enviar.";
+      statusMsg.className = "text-center text-sm font-medium mt-4 text-red-600 block";
+    } finally {
+      setTimeout(() => {
+        if (document.body.contains(btn)) {
+            btn.disabled = false;
+            btn.innerHTML = originalBtnText;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed', 'bg-green-600');
+            btn.classList.add('from-cyan-600', 'to-cyan-800');
+            statusMsg.classList.add('hidden');
+        }
+      }, 4000);
+    }
+  }
+
+  async function setupContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    try {
+      await initEmailJs();
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+
+    // 4. TRUCO PARA EL LISTENER EN TYPESCRIPT
+    // Removemos y agregamos usando "as EventListener" para evitar conflicto de tipos con funciones async
+    form.removeEventListener('submit', handleSubmit as unknown as EventListener);
+    form.addEventListener('submit', handleSubmit as unknown as EventListener);
+
+    const emailInput = document.getElementById('user_email');
+    const phoneInput = document.getElementById('user_phone');
+    const emailErrorMsg = document.getElementById('email-error');
+    const phoneErrorMsg = document.getElementById('phone-error');
+
+    emailInput?.addEventListener('input', () => emailErrorMsg?.classList.add('hidden'));
+    phoneInput?.addEventListener('input', () => phoneErrorMsg?.classList.add('hidden'));
+
+    console.log('Contact form binded via astro:page-load');
+  }
+
+  document.addEventListener('astro:page-load', setupContactForm);
+</script>
+</Layout>
