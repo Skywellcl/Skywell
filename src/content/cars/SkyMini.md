@@ -1,7 +1,7 @@
 ---
 title: "SkyMini"
 description: "Carro electrico"
-price: "200000"
+price: "300000"
 category: "Mini"
 mainImage: "/images/SkyMini/skyMini-mainImage.webp"
 imagesExterior: 

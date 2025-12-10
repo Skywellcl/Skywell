@@ -1,7 +1,7 @@
 ---
 title: "Dr11 Cargo"
 description: "Carro electrico"
-price: "300000"
+price: "1375000"
 category: "Van"
 mainImage: "/images/Dr11Carga/dr11Carga-mainImage.webp"
 imagesExterior: 

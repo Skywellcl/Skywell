@@ -2,7 +2,7 @@
 title: "Gree Bus"
 description: "AutoBus electrico"
 mainImage: "/images/GreeBus/greeBus-mainImage.webp"
-price: "3000000"
+price: "3875000"
 category: "Autobus"
 imagesExterior: 
   - "/images/GreeBus/greeBusExt1.webp"

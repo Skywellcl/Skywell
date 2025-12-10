@@ -2,7 +2,7 @@
 title: "EV3"
 description: "Carro electrico"
 mainImage: "/images/Ev3/ev3Main-image.webp"
-price: "800000"
+price: "395000"
 category: "Hatchback"
 imagesExterior: 
   - "/images/Ev3/ev3Ext1.webp"

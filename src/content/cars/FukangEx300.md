@@ -1,7 +1,7 @@
 ---
 title: "Fukang Ex 300"
 description: "Carro electrico"
-price: "100000"
+price: "555500"
 category: "Sedan"
 mainImage: "/images/FukangEx300/fukangEx300-mainImage.webp"
 imagesExterior: 

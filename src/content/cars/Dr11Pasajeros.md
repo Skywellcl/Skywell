@@ -1,7 +1,7 @@
 ---
 title: "Dr11 Pasajeros"
 description: "Carro electrico"
-price: "100000"
+price: "1780000"
 category: "Van"
 mainImage: "/images/Dr11Pasajeros/dr11Pasajeros-mainImage.webp"
 imagesExterior: 

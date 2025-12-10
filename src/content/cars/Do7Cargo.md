@@ -1,7 +1,7 @@
 ---
 title: "D07 Cargo"
 description: "Carro electrico"
-price: "100000"
+price: "930000"
 category: "Van"
 mainImage: "/images/Do7Cargo/d07Cargo-mainImage.webp"
 imagesExterior: 
